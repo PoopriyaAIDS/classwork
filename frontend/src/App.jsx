@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Login from './pages/login'
-import Projects from '../src/pages/projects'
+import Projects from './pages/projects'
 import Tasks from "./pages/tasks"
 import Calendar from "./pages/calendar"
 import Clients from "./pages/clients"
@@ -11,7 +11,7 @@ import Register from "./pages/register"
 import Admin from "./pages/admin/adminlayout"
 import Admindashboard from "./pages/admin/dashboard"
 import Adminsettings from "./pages/admin/settings"
-import Userdetails from "./pages/admin/userdetails"
+import Userdetails from "./pages/admin/userDetails"
 
 function App(){
   return(
