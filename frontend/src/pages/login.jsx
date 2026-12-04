@@ -30,7 +30,7 @@ function Login() {
         console.log(decode)
         if(decode.role === "admin"){
         alert("Login successful");
-        navigate("/adminlayout/admindashboard", {state: response.data.user})
+        navigate("/adminlayout/dashboard", {state: response.data.user})
       }else{
         alert("Login success");{
         navigate("/dashboard", {state:response.data.user})
