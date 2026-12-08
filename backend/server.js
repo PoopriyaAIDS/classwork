@@ -11,6 +11,7 @@ const app = express()
 connectDB()
 const allowedorigins = [
     "http://localhost:5173",
+    "classwork-two-xi.vercel.app"
 
 ]
 const corsOptions = {
