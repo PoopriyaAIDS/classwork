@@ -29,8 +29,8 @@ const corsOptions = {
 app.use(cors(corsOptions))
 app.use(express.json())
 app.use(limiter)
-app.use("/api/users",limiter, userRoutes)
-app.use("/api/auth",limiter, authRoutes)
+app.use("/api/users", userRoutes)
+app.use("/api/auth", authRoutes)
 app.use(errormiddleware)
 app.get("/api/get", (req, res) => {
     res.status(200).json({
