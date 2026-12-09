@@ -1,5 +1,5 @@
 import { useState,useEffect} from "react"
-import API from "../../components/FormSchema/api"
+import API from "../../components/api"
 
 function Details() {
     const[userdata, setUserdata] = useState([])

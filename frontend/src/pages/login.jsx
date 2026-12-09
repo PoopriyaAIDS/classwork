@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import API from "../components/FormSchema/api";
+import API from "../components/api";
 import "../App.css";
 import { jwtDecode } from "jwt-decode";
 function Login() {
