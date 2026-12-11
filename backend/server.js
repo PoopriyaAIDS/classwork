@@ -5,6 +5,9 @@ dotenv.config()
 const connectDB = require("./config/db")
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const taskRoutes = require("./routes/taskRoutes");
+const teamRoutes = require("./routes/teamRoutes");
+const projectRoutes = require("./routes/projectRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
@@ -32,6 +35,9 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/users", userRoutes)
 app.use("/api/auth", authRoutes)
+app.use("/api/tasks", taskRoutes);
+app.use("/api/teams", teamRoutes);
+app.use("/api/projects", projectRoutes);
 app.use(errormiddleware)
 app.get("/api/get", (req, res) => {
     res.status(200).json({

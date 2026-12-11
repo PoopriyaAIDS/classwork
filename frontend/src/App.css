@@ -10,93 +10,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(160deg, #0b2b9e 0%, #1648c7 55%, #0c2685 100%);
-}
-
-form {
-  position: relative;
-  width: 100%;
-  max-width: 360px;
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 76px 28px 28px;
-  box-shadow: 0 14px 34px rgba(4, 15, 65, 0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-form::before {
-  content: "Create Account";
-  position: absolute;
-  top: 28px;
-  left: 28px;
-  right: 28px;
-  text-align: center;
-  font-size: 24px;
-  font-weight: 700;
-  color: #333333;
-}
-
-form input {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 14px;
-  color: #333333;
-  background-color: #eceef2;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-form input::placeholder {
-  color: #b4bac2;
-}
-
-form input:focus {
-  background-color: #f3f5f8;
-  border-color: #3f81c3;
-}
-
-form button[type="submit"] {
-  width: 100%;
-  margin-top: 8px;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  color: #ffffff;
-  background: linear-gradient(90deg, #4432ca 0%, #103775 100%);
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(233, 125, 118, 0.35);
-  transition: filter 0.2s ease, transform 0.1s ease;
-}
-
-form button[type="submit"]:hover {
-  filter: brightness(1.04);
-}
-
-form button[type="submit"]:active {
-  transform: scale(0.99);
-}
-* {
-  box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-body {
-  margin: 0;
-  padding: 24px 16px;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   background: linear-gradient(160deg, #bec1cc 0%, #b6bcca 55%, #b9becf 100%);
 }
 
-form {
+/* REGISTER AND LOGIN FORM */
+
+form:not(.team-form) {
   position: relative;
   width: 100%;
   max-width: 360px;
@@ -109,7 +28,7 @@ form {
   gap: 6px;
 }
 
-form::before {
+form:not(.team-form)::before {
   content: "Create Account";
   position: absolute;
   top: 28px;
@@ -121,7 +40,7 @@ form::before {
   color: #333333;
 }
 
-form input {
+form:not(.team-form) input {
   width: 100%;
   padding: 12px 16px;
   margin-top: 8px;
@@ -131,49 +50,235 @@ form input {
   border: 1px solid transparent;
   border-radius: 999px;
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-form input::placeholder {
-  color: #b4bac2;
-}
-
-form input:focus {
+form:not(.team-form) input:focus {
   background-color: #f3f5f8;
   border-color: #3f81c3;
 }
 
-form p {
+form:not(.team-form) p {
   margin: 0 0 2px 12px;
   font-size: 12px;
   color: #d93025;
-  min-height: 0;
 }
 
-form p:empty {
-  display: none;
-}
-
-form button[type="submit"] {
+form:not(.team-form) button[type="submit"] {
   width: 100%;
   margin-top: 12px;
   padding: 12px 16px;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.4px;
   color: #ffffff;
   background: linear-gradient(90deg, #4432ca 0%, #103775 100%);
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(233, 125, 118, 0.35);
-  transition: filter 0.2s ease, transform 0.1s ease;
 }
 
-form button[type="submit"]:hover {
-  filter: brightness(1.04);
+/* TEAM PAGE */
+
+body:has(.team-page) {
+  display: block;
 }
 
-form button[type="submit"]:active {
-  transform: scale(0.99);
+.team-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+}
+
+.team-page h2 {
+  text-align: center;
+  font-size: 30px;
+  color: #222;
+}
+
+.team-form {
+  width: 100%;
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.team-form::before {
+  content: none;
+}
+
+.team-form input[type="text"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+}
+
+.team-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.team-form input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-right: 12px;
+}
+
+.team-form button[type="submit"] {
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: #3434bb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.team-form button[type="submit"]:hover {
+  background: #20208c;
+}
+
+.team-page .team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-page .team-member input {
+  width: auto;
+}
+
+.team-page hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+.project-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #bfc4d1;
+}
+
+.project-container {
+    width: 380px;
+    padding: 35px 30px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.project-container h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+    color: #292929;
+}
+
+.project-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.project-field label {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: black;
+}
+
+.project-field input,
+.project-field select {
+    width: 100%;
+    height: 48px;
+    padding: 0px 15px;
+    border: none;
+    outline: none;
+    border-radius: 25px;
+    background-color: #eef0f4;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.project-container button {
+    width: 100%;
+    height: 48px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(to right, #4932d0, #123d80);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.project-container button:hover {
+    opacity: 0.9;
+}
+/* PROJECT PAGE FIX */
+
+.project-container form {
+    position: static;
+    width: 100%;
+    max-width: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.project-container form::before {
+    content: none;
+}
+
+.project-container form input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    margin-top: 0;
+    border: none;
+    border-radius: 25px;
+    background-color: #eef0f4;
+    font-size: 15px;
+}
+
+.project-container form select {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 25px;
+    background-color: #eef0f4;
+    font-size: 15px;
+}
+
+.project-container form button[type="submit"] {
+    width: 100%;
+    height: 48px;
+    margin-top: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(to right, #4932d0, #123d80);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.project-container form button:hover {
+    opacity: 0.9;
 }
